@@ -193,6 +193,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strong { font-weight: 700; opacity: 1; }
 .faint { opacity: .6; font-size: 3.4cqw; }
 .streak-row { display: flex; align-items: baseline; gap: 3cqw; }
+.streak-row .s-big { white-space: nowrap; flex-shrink: 0; }
 .cells.inline { position: static; margin: 3cqw 0 1cqw; }
 .s-small { font-size: 4cqw; line-height: 1.35; margin: 2.5cqw 0 0; opacity: .85; }
 .s-text b, .s-small b { font-weight: 800; }
@@ -221,6 +222,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tiles { position: absolute; inset: 0; z-index: 15; display: grid; pointer-events: none; overflow: hidden; }
 .tiles i { display: block; border-radius: 18%; transform: scale(0); }
 .subject { position: absolute; z-index: 16; border-radius: 22%; pointer-events: none; left: 50%; top: 50%; width: 10cqw; height: 10cqw; box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.18); }
+.slide > .subject.parked { z-index: 2; }
+.slide[data-id="club"] > .subject.parked { z-index: 11; }
 .flash { position: absolute; inset: 0; z-index: 17; pointer-events: none; opacity: 0; visibility: hidden; }
 
 /* Intro */

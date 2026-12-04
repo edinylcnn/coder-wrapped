@@ -75,9 +75,9 @@ function starburst(color, points = 8) {
   return `<path d="${d}Z" fill="${color}"/>`;
 }
 
-function hero(n, at, max = 48) {
+function hero(n, at, max = 48, budget = 86) {
   const txt = fmtNum(n);
-  return `<p class="s-huge" data-m="hero" data-at="${at}" style="font-size:${heroSize(txt, max).toFixed(1)}cqw"><span data-count="${n}">0</span></p>`;
+  return `<p class="s-huge" data-m="hero" data-at="${at}" style="font-size:${heroSize(txt, max, budget).toFixed(1)}cqw"><span data-count="${n}">0</span></p>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -259,7 +259,7 @@ function buildSlides(d, { other = false } = {}) {
       ${band('STREAK', { top: 12, rotate: -4, bg: C.ink, fg: C.orange, rev: true })}
       <div class="content">
         <p class="s-text" data-m="line" data-at=".05">${t('streakPre')}</p>
-        <div class="streak-row">${hero(ls.length, 0.2)}<p class="s-big" data-m="slam" data-at=".6">${t('days')}</p></div>
+        <div class="streak-row">${hero(ls.length, 0.2, 48, 58)}<p class="s-big" data-m="slam" data-at=".6">${t('days')}</p></div>
         ${cells({ cols: Math.min(12, Math.max(2, ls.length)), x: 0, y: 0, size: 5.2, color: C.ink, at: 1.0 }).replace('class="cells"', 'class="cells inline"')}
         <p class="s-text" data-m="line" data-at="1.4">${ls.length > 1 ? t('streakSub', fmtDate(ls.start), fmtDate(ls.end)) : t('streakNone')}</p>
         <p class="s-small strong" data-m="cut" data-at="1.9">${t('streakQuip', ls.length)}</p>
@@ -574,7 +574,7 @@ function buildSlides(d, { other = false } = {}) {
     subject: { x: 50, y: 60, s: 26, r: 0 },
     html: `
       <div class="drum"><p class="s-title">${t('clubIntro')}</p></div>
-      ${band(clubName.toUpperCase(), { top: 88, rotate: -4, bg: ct.fg, fg: ct.bg })}
+      ${band(clubName.toUpperCase(), { top: 94, rotate: -3, bg: ct.fg, fg: ct.bg })}
       <div class="content" style="text-align:center">
         <p class="s-text" data-m="cut" data-at="2.3">${t('clubJoin')}</p>
         <div class="club-badge" data-m="drop" data-at="2.35">
@@ -881,12 +881,36 @@ function subjectProps(slide) {
   };
 }
 
+// While travelling, the subject flies above the tiles. Once it lands it is parked inside
+// the slide, under the text layer, so it never covers headlines or numbers.
+function liftSubject() {
+  const el = $('#subject');
+  if (el.parentElement !== $('#stage')) $('#stage').insertBefore(el, $('#flash'));
+  el.classList.remove('parked');
+}
+
+function parkSubject() {
+  const el = $('#subject');
+  if (!player.el) return;
+  // In-flow text (titles, numbers, options) gets its own layer above the parked subject.
+  for (const c of player.el.children) {
+    if (c === el) continue;
+    const cs = getComputedStyle(c);
+    if (cs.position === 'static') c.style.position = 'relative';
+    if (cs.position !== 'absolute' && cs.zIndex === 'auto') c.style.zIndex = '3';
+  }
+  player.el.appendChild(el);
+  el.classList.add('parked');
+}
+
 // Travel on an arc during the cover phase, squash on landing.
 function moveSubject(slide) {
   const el = $('#subject');
   const to = subjectProps(slide);
-  return gsap
-    .timeline()
+  liftSubject();
+  player.subjTl?.kill();
+  player.subjTl = gsap.timeline({ onComplete: parkSubject });
+  return player.subjTl
     .to(el, { ...to, duration: BEAT * 1.5, ease: 'heavy' }, 0)
     .to(el, { y: '-6cqh', duration: BEAT * 0.75, ease: 'power2.out' }, 0)
     .to(el, { y: 0, duration: BEAT * 0.75, ease: 'power2.in' }, BEAT * 0.75)
@@ -928,6 +952,7 @@ const ctl = {
 
 function mount(i, downbeat) {
   const s = player.slides[i];
+  liftSubject();
   if (player.el) {
     player.tl?.kill();
     player.drift?.kill();
@@ -984,6 +1009,7 @@ function go(i, { downbeat = null, instant = false } = {}) {
   if (instant || player.index < 0) {
     gsap.set('#subject', subjectProps(next));
     mount(i, now);
+    parkSubject();
     return;
   }
   // Manual taps snap to the next half-beat.

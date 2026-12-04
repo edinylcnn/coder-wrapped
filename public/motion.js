@@ -134,6 +134,6 @@ export function cameraDrift(el, seconds) {
 }
 
 /** Font size (cqw) so a hero number of n characters fills the width without overflowing. */
-export function heroSize(text, max = 48) {
-  return Math.min(max, 86 / (0.56 * Math.max(1, String(text).length)));
+export function heroSize(text, max = 48, budget = 86) {
+  return Math.min(max, budget / (0.56 * Math.max(1, String(text).length)));
 }
