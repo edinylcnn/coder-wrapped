@@ -114,7 +114,7 @@ Other features: Turkish and English UI, tap / swipe / keyboard navigation, hold 
 
 - `public/`: static frontend in vanilla JS, with no build step. [GSAP](https://gsap.com) 3.13 (with CustomEase) loads from cdnjs, and Mediabunny loads from jsDelivr only when a video is rendered.
 - Public `/api/wrapped` responses are sent with `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`, so the Vercel CDN absorbs viral spikes. Private data is only returned for `?self=1` from the signed-in owner, and is never cached.
-- `api/`: serverless functions that run as Vercel functions, or locally via `server.js`.
+- `api/`: serverless functions that run as Vercel functions, or locally via `dev-server.js`.
   - `GET /api/wrapped?user=<login>&year=<yyyy>`: fetches GitHub GraphQL (`contributionsCollection`) and REST commit search, then computes the stats in `lib/stats.js`.
   - `/api/auth/login`, `/api/auth/callback`, `/api/auth/logout`, `/api/me`: GitHub OAuth. The token is stored in an AES-GCM encrypted, HttpOnly cookie.
 - **Username mode** uses the server's `GITHUB_TOKEN` and only shows public data. Private repos are filtered out.
