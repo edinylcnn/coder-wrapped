@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GitHub Wrapped</title>
+  <meta name="description" content="Spotify Wrapped-style year in review for your GitHub account." />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:title" content="GitHub Wrapped" />
+  <meta property="og:description" content="Your year in code, as a story. See yours." />
+  <meta property="og:image" content="/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="landing" class="screen">
+    <div class="landing-deco" aria-hidden="true">
+      <div class="marquee m1"><span></span></div>
+    </div>
+    <div class="landing-inner">
+      <div class="lang-switch">
+        <button data-lang="tr">TR</button><button data-lang="en">EN</button>
+      </div>
+      <div class="hero-grid" id="hero-grid" aria-hidden="true"></div>
+      <p class="kicker mono" lang="en">github <span class="year-now"></span></p>
+      <h1 class="logo">Wrapped<span class="logo-dot">.</span></h1>
+      <p class="tagline" data-i18n="tagline"></p>
+      <form id="user-form" autocomplete="off">
+        <label class="field">
+          <span class="at">@</span>
+          <input id="user-input" name="user" spellcheck="false" autocapitalize="off" maxlength="39" required />
+        </label>
+        <button class="btn btn-primary" type="submit" data-i18n="go"></button>
+      </form>
+      <p class="examples"><span data-i18n="examples"></span>
+        <button type="button" data-example="torvalds">@torvalds</button>
+        <button type="button" data-example="sindresorhus">@sindresorhus</button>
+        <button type="button" data-example="gaearon">@gaearon</button>
+      </p>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div id="auth-box" hidden>
+        <div class="or"><span data-i18n="or"></span></div>
+        <a class="btn btn-ghost" id="login-btn" href="/api/auth/login">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span data-i18n="login"></span>
+        </a>
+        <p class="hint" data-i18n="loginHint"></p>
+      </div>
+      <div id="me-box" hidden>
+        <img id="me-avatar" alt="" width="36" height="36" />
+        <span id="me-label"></span>
+        <button class="btn btn-small" id="me-go" data-i18n="myWrapped"></button>
+        <a class="link" href="/api/auth/logout" data-i18n="logout"></a>
+      </div>
+    </div>
+    <footer class="landing-foot" data-i18n="footer"></footer>
+  </main>
+
+  <div id="loading" class="screen" hidden>
+    <div class="loading-grid" id="loading-grid" aria-hidden="true"></div>
+    <p id="loading-text" class="loading-text" aria-live="polite"></p>
+  </div>
+
+  <div id="connect" class="screen" hidden>
+    <div class="connect-inner">
+      <img id="connect-avatar" alt="" width="96" height="96" />
+      <h2 data-i18n="connectTitle"></h2>
+      <p id="connect-share" class="connect-share"></p>
+      <p data-i18n="connectBody" class="connect-body"></p>
+      <ul class="connect-list" id="connect-list"></ul>
+      <p class="hint connect-org" data-i18n="connectOrgNote"></p>
+      <a class="btn btn-primary" id="connect-go" href="/api/auth/login"></a>
+      <button class="btn btn-ghost" id="connect-skip" type="button"></button>
+      <p class="hint" id="inapp-tip" data-i18n="inAppTip" hidden></p>
+    </div>
+  </div>
+
+  <div id="save-sheet" class="screen" hidden>
+    <div class="save-inner">
+      <button class="icon-btn save-close" id="save-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+      <img id="save-img" alt="GitHub Wrapped" />
+      <h3 data-i18n="saveTitle"></h3>
+      <ol id="save-steps"></ol>
+      <button class="btn btn-primary" id="save-link" type="button" data-i18n="saveLink"></button>
+      <p class="hint" data-i18n="inAppTip" id="save-tip" hidden></p>
+    </div>
+  </div>
+
+  <div id="story" class="screen" hidden>
+    <div class="stage" id="stage">
+      <div class="progress" id="progress"></div>
+      <div class="story-top">
+        <img id="story-avatar" alt="" />
+        <span id="story-user" class="mono"></span>
+        <a class="make-yours" id="make-yours" href="/" hidden></a>
+        <button class="icon-btn" id="sound-btn" aria-label="Sound">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="i-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="i-off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button class="icon-btn" id="pause-btn" aria-label="Pause">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path class="i-pause" fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="icon-btn" id="close-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+        </button>
+      </div>
+      <div class="slides" id="slides"></div>
+      <div class="tiles" id="tiles" aria-hidden="true"></div>
+      <div class="subject" id="subject" aria-hidden="true"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <button class="tap tap-left" id="tap-left" aria-label="Previous"></button>
+      <button class="tap tap-right" id="tap-right" aria-label="Next"></button>
+    </div>
+    <p class="tap-hint" data-i18n="tapHint"></p>
+  </div>
+
+  <dialog id="vs-dialog">
+    <form method="dialog" class="vs-close"><button class="icon-btn" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+    </button></form>
+    <h2 data-i18n="vsTitle"></h2>
+    <p id="vs-sub"></p>
+    <div id="vs-body"></div>
+    <p class="form-error" id="vs-error" role="alert"></p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

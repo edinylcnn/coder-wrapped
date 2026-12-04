@@ -1,0 +1,8 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/u/:login", "destination": "/api/share?u=:login" },
+    { "source": "/b/:code", "destination": "/api/share?b=:code" }
+  ]
+}
