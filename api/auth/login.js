@@ -1,9 +1,10 @@
 import crypto from 'node:crypto';
 import { baseUrl, cookie, getUrl, isSecure, redirect, sendJson } from '../../lib/http.js';
+import { sessionSecret } from '../../lib/session.js';
 
 export default function handler(req, res) {
   const clientId = process.env.GITHUB_CLIENT_ID;
-  if (!clientId || !process.env.SESSION_SECRET) return sendJson(res, 503, { error: 'oauth_not_configured' });
+  if (!clientId || !sessionSecret()) return sendJson(res, 503, { error: 'oauth_not_configured' });
   const state = crypto.randomBytes(16).toString('hex');
   // Never ask for write access. With a GitHub App (GITHUB_APP=1) no scope is sent: the
   // app's read-only permissions and the repos the user picks at install apply. With a

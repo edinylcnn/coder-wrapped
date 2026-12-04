@@ -137,7 +137,7 @@ npm run dev            # http://localhost:3000
 2. Create a GitHub OAuth App at https://github.com/settings/developers:
    - Homepage URL: `https://<your-domain>`
    - Authorization callback URL: `https://<your-domain>/api/auth/callback`
-3. Set these environment variables in Vercel: `GITHUB_TOKEN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (a long random string), and optionally `BASE_URL`.
+3. Set these environment variables in Vercel: `GITHUB_TOKEN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (optional; derived from the client secret when unset), and optionally `BASE_URL`.
 
 `GITHUB_TOKEN` should be a token with **no scopes** (public data only). Do not use a token that can read your private repos: a visitor who searches for your username would get public mode, but the token owner's private contribution counts can still show up in GitHub's totals.
 
