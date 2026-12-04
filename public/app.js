@@ -813,7 +813,7 @@ function summaryCard(d) {
   return `
     <div class="sum-head">
       <img src="${esc(d.user.avatarUrl)}" alt="" />
-      <div><div class="who">${esc(d.user.name || d.user.login)}</div><div class="yr">@${esc(d.user.login)} · GitHub Wrapped ${d.year}</div></div>
+      <div><div class="who">${esc(d.user.name || d.user.login)}</div><div class="yr">@${esc(d.user.login)} · Coder Wrapped ${d.year}</div></div>
     </div>
     <div class="sum-club"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${CLUB_ICONS[d.club.key]}" fill="currentColor" fill-rule="evenodd"/></svg><div><div class="l">${t('roleLabel', d.club.key, d.club.role)}</div><div class="n">${esc(clubName)}</div></div></div>
     <div class="sum-cols">
@@ -1335,7 +1335,7 @@ function applyI18n() {
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === getLang()));
   const y = yearParam || new Date().getFullYear();
   document.querySelectorAll('.year-now').forEach((e) => (e.textContent = y));
-  const words = `GITHUB WRAPPED ${y} ■ COMMITS ■ STREAKS ■ LANGUAGES ■ CLUBS ■ `.repeat(6);
+  const words = `CODER WRAPPED ${y} ■ COMMITS ■ STREAKS ■ LANGUAGES ■ CLUBS ■ `.repeat(6);
   document.querySelectorAll('.marquee span').forEach((e) => (e.textContent = words + words));
   if (me?.login) $('#me-label').textContent = t('signedAs', me.login);
 }
@@ -1507,7 +1507,7 @@ function shareLink(d) {
 }
 
 function shareText(d) {
-  return `${t('shareText2', d.year, t('clubs')[d.club.key][0], t('roleLabel', d.club.key, d.club.role).replace(/^★+\s*/, ''), fmtNum(d.totals.contributions), d.days.longestStreak.length)} #GitHubWrapped`;
+  return `${t('shareText2', d.year, t('clubs')[d.club.key][0], t('roleLabel', d.club.key, d.club.role).replace(/^★+\s*/, ''), fmtNum(d.totals.contributions), d.days.longestStreak.length)} #CoderWrapped`;
 }
 
 async function summaryAction(act, d, btn) {
@@ -1517,7 +1517,7 @@ async function summaryAction(act, d, btn) {
     btn.disabled = true;
     try {
       const blob = await selectedBlob(d);
-      const file = new File([blob], `github-wrapped-${d.year}.png`, { type: 'image/png' });
+      const file = new File([blob], `coder-wrapped-${d.year}.png`, { type: 'image/png' });
       // Safari / Chrome: share sheet → Instagram → Story. In-app browsers: save manually.
       if (!IN_APP && navigator.canShare?.({ files: [file] })) {
         try {
@@ -1536,7 +1536,7 @@ async function summaryAction(act, d, btn) {
     try {
       const blob = await selectedBlob(d);
       if (IN_APP) openSaveSheet(blob, d);
-      else saveBlob(blob, `github-wrapped-${d.year}-${d.user.login}.png`);
+      else saveBlob(blob, `coder-wrapped-${d.year}-${d.user.login}.png`);
     } finally {
       btn.disabled = false;
     }
@@ -1549,7 +1549,7 @@ async function summaryAction(act, d, btn) {
         t, fmtNum, theme: CLUB_THEME[d.club.key], icon: CLUB_ICONS[d.club.key], colors: C, shareHost: `${location.host}/u/${d.user.login}`,
         onProgress: (p) => (btn.textContent = btn.classList.contains('icon-pill') ? `${Math.round(p * 100)}%` : `${t('rendering')} ${Math.round(p * 100)}%`),
       });
-      saveBlob(blob, `github-wrapped-${d.year}-${d.user.login}.mp4`);
+      saveBlob(blob, `coder-wrapped-${d.year}-${d.user.login}.mp4`);
     } catch (e) {
       console.error(e);
       toast(t('videoFailed'));
@@ -1561,7 +1561,7 @@ async function summaryAction(act, d, btn) {
     const text = shareText(d);
     try {
       const blob = await selectedBlob(d);
-      const file = new File([blob], `github-wrapped-${d.year}.png`, { type: 'image/png' });
+      const file = new File([blob], `coder-wrapped-${d.year}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], text, url });
         return;
@@ -1594,7 +1594,7 @@ async function summaryAction(act, d, btn) {
       btn.disabled = false;
     }
   } else if (act === 'badge') {
-    const md = `[![GitHub Wrapped](${location.origin}/api/badge?u=${encodeURIComponent(d.user.login)})](${url})`;
+    const md = `[![Coder Wrapped](${location.origin}/api/badge?u=${encodeURIComponent(d.user.login)})](${url})`;
     try {
       await navigator.clipboard.writeText(md);
       toast(t('badgeCopied'));
@@ -1774,7 +1774,7 @@ async function battleBlob(r) {
   g.fillRect(0, 0, W, H);
   g.fillStyle = C.lime;
   g.font = F(700, 30, 'JetBrains Mono');
-  g.fillText(`GITHUB WRAPPED ${r.year} · BATTLE`, 70, 100);
+  g.fillText(`CODER WRAPPED ${r.year} · BATTLE`, 70, 100);
   const load = (src) => new Promise((res) => {
     const i = new Image();
     i.crossOrigin = 'anonymous';
@@ -1832,9 +1832,9 @@ async function battleBlob(r) {
 async function shareBattle(code, r) {
   const w = r.sa >= r.sb ? r.a.login : r.b.login;
   const url = inviteUrl(code);
-  const text = `${t('vsShareText', r.a.login, r.b.login, w)} #GitHubWrapped`;
+  const text = `${t('vsShareText', r.a.login, r.b.login, w)} #CoderWrapped`;
   const blob = await battleBlob(r);
-  const file = new File([blob], `github-wrapped-${r.a.login}-vs-${r.b.login}.png`, { type: 'image/png' });
+  const file = new File([blob], `coder-wrapped-${r.a.login}-vs-${r.b.login}.png`, { type: 'image/png' });
   if (!IN_APP && navigator.canShare?.({ files: [file] })) {
     try {
       return await navigator.share({ files: [file], text, url });

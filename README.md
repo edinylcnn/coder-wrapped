@@ -1,4 +1,6 @@
-# GitHub Wrapped
+# Coder Wrapped
+
+A Spotify Wrapped-style year in review for your GitHub account. (Not affiliated with GitHub or Spotify.)
 
 A Spotify Wrapped-style year in review for any GitHub account. Enter a username (or sign in with GitHub) and watch your year in code as a tappable story, then download a shareable card.
 
@@ -77,9 +79,9 @@ The last screen has a swipeable picker of 1080x1920 cards: **poster, numbers, to
 
 ### Sharing and growth loops
 
-- **Share links** look like `/u/<login>`. Crawlers get per-user link-preview tags (for example "Sindre's 2026 GitHub Wrapped: Marathon Club" and "6,333 contributions · 90-day streak"), and people are redirected to the story.
+- **Share links** look like `/u/<login>`. Crawlers get per-user link-preview tags (for example "Sindre's 2026 Coder Wrapped: Marathon Club" and "6,333 contributions · 90-day streak"), and people are redirected to the story.
 - **Visitors from a share link** see the story in the third person ("This is Dan's 2026") and get a "See your own Wrapped" button. After watching their own, the battle button is pre-filled with the friend who shared it.
-- **README badge:** the summary slide copies `[![GitHub Wrapped](/api/badge?u=<login>)](/u/<login>)`, an SVG with the user's club, a calendar strip and key numbers.
+- **README badge:** the summary slide copies `[![Coder Wrapped](/api/badge?u=<login>)](/u/<login>)`, an SVG with the user's club, a calendar strip and key numbers.
 - **Example usernames** on the landing page let people try it without typing.
 
 ### Opt-in comparison pool (percentile + dev twin)

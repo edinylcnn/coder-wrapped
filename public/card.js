@@ -72,7 +72,7 @@ export async function renderCard(d, { t, fmtNum, theme, icon }) {
   // Kicker
   ctx.fillStyle = fg;
   ctx.font = F(700, 30, 'JetBrains Mono');
-  ctx.fillText(`GITHUB WRAPPED ${d.year}`, M, 120);
+  ctx.fillText(`CODER WRAPPED ${d.year}`, M, 120);
   ctx.textAlign = 'right';
   ctx.fillText(`@${d.user.login}`, W - M, 120);
   ctx.textAlign = 'left';
@@ -208,7 +208,7 @@ function cell(g, x, y, s, color, alpha = 1) {
 
 // Header + footer shared by every template.
 function frame(g, d, fg, accent) {
-  text(g, `GITHUB WRAPPED ${d.year}`, M, 130, 32, fg, { fam: 'JetBrains Mono', weight: 700 });
+  text(g, `CODER WRAPPED ${d.year}`, M, 130, 32, fg, { fam: 'JetBrains Mono', weight: 700 });
   text(g, `@${d.user.login}`, W - M, 130, 32, fg, { fam: 'JetBrains Mono', weight: 700, align: 'right', alpha: 0.75 });
   [accent, fg, accent, fg].forEach((col, i) => cell(g, M + i * 48, H - 150, 34, col, i % 2 ? 0.35 : 1));
   text(g, `${location.host}/u/${d.user.login}`, W - M, H - 120, 30, fg, { fam: 'JetBrains Mono', weight: 500, align: 'right', alpha: 0.8 });

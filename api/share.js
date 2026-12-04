@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   const login = (url.searchParams.get('u') || '').replace(/^@/, '');
   const home = baseUrl(req);
   const year = new Date().getUTCFullYear();
-  let title = `GitHub Wrapped ${year}`;
+  let title = `Coder Wrapped ${year}`;
   let desc = 'Your year in code, as a story. See yours.';
   let target = `${home}/`;
   const battle = url.searchParams.get('b') || '';
@@ -25,10 +25,10 @@ export default async function handler(req, res) {
     try {
       const b = await getBattle(battle);
       if (b?.status === 'accepted') {
-        title = `@${b.from} vs @${b.to}: GitHub Wrapped ${b.year} battle`;
+        title = `@${b.from} vs @${b.to}: Coder Wrapped ${b.year} battle`;
         desc = 'Both agreed to go head to head. See who won, then battle your friends.';
       } else if (b) {
-        title = `@${b.from} challenged you to a GitHub Wrapped battle`;
+        title = `@${b.from} challenged you to a Coder Wrapped battle`;
         desc = 'Sign in with GitHub to accept. Nothing about you is shown until you do.';
       }
     } catch {
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
         const d = await getWrapped(token, login, year, false);
         const fw = (d.user.name || '').split(' ')[0];
         const name = fw.length > 3 ? fw : d.user.name || d.user.login;
-        title = `${name}'s ${year} GitHub Wrapped: ${CLUB_NAMES[d.club.key] || 'Wrapped'}`;
+        title = `${name}'s ${year} Coder Wrapped: ${CLUB_NAMES[d.club.key] || 'Wrapped'}`;
         const bits = [`${d.totals.contributions.toLocaleString('en-US')} contributions`];
         if (d.days.longestStreak.length > 1) bits.push(`${d.days.longestStreak.length}-day streak`);
         if (d.languages[0]) bits.push(`mostly ${d.languages[0].name}`);

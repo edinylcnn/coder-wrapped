@@ -1,5 +1,5 @@
 {
-  "name": "github-wrapped",
+  "name": "coder-wrapped",
   "version": "1.0.0",
   "private": true,
   "description": "Spotify Wrapped-style year in review for any GitHub account",

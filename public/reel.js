@@ -132,7 +132,7 @@ function buildScenes(d, ctxs) {
 
   // 1. Cover: this frame is the thumbnail, so it is complete at t=0.
   add(2, C.ink, C.cream, { x: 900, y: 300, s: 90, c: C.lime }, (ctx, s) => {
-    text(ctx, `GITHUB WRAPPED ${d.year}`, 90, 300, 40, { color: C.lime, fam: 'JetBrains Mono', weight: 700 });
+    text(ctx, `CODER WRAPPED ${d.year}`, 90, 300, 40, { color: C.lime, fam: 'JetBrains Mono', weight: 700 });
     drawCalendar(ctx, d, 90, 360, W - 180, C.lime, 0.1);
     const num = fmtNum(d.totals.contributions);
     const size = Math.min(380, 1700 / Math.max(3, num.length));

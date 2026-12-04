@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
   if (!LOGIN_RE.test(login) || !process.env.GITHUB_TOKEN) {
     res.statusCode = 400;
-    return res.end('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40"><text x="10" y="25">GitHub Wrapped: bad request</text></svg>');
+    return res.end('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40"><text x="10" y="25">Coder Wrapped: bad request</text></svg>');
   }
   try {
     const d = await getWrapped(process.env.GITHUB_TOKEN, login, year, false);
@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     const stat = (x, n, l) => `<text x="${x}" y="150" font-size="26" font-weight="800" fill="${fg}">${esc(n)}</text><text x="${x}" y="170" font-size="11" fill="${fg}" opacity=".7">${esc(l)}</text>`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="190" viewBox="0 0 480 190" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
 <rect width="480" height="190" rx="14" fill="${bg}"/>
-<text x="24" y="34" font-size="11" font-weight="700" letter-spacing="1.5" fill="${fg}" opacity=".75">GITHUB WRAPPED ${year} · @${esc(d.user.login)}</text>
+<text x="24" y="34" font-size="11" font-weight="700" letter-spacing="1.5" fill="${fg}" opacity=".75">CODER WRAPPED ${year} · @${esc(d.user.login)}</text>
 <text x="24" y="70" font-size="24" font-weight="800" fill="${fg}">${esc(club)}</text>
 <text x="24" y="92" font-size="12" fill="${fg}" opacity=".8">${esc(d.languages.slice(0, 3).map((l) => l.name).join(' · ') || ' ')}</text>
 ${cells}
@@ -49,6 +49,6 @@ ${stat(300, d.codeAge ? String(d.codeAge.age) : '—', 'code age')}
     res.end(svg);
   } catch {
     res.statusCode = 404;
-    res.end('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40"><text x="10" y="25">GitHub Wrapped: user not found</text></svg>');
+    res.end('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40"><text x="10" y="25">Coder Wrapped: user not found</text></svg>');
   }
 }
