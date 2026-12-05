@@ -1,8 +1,48 @@
-# Coder Wrapped
+<p align="center">
+  <img src="docs/img/logo.png" width="120" alt="Coder Wrapped logo" />
+</p>
 
-A Spotify Wrapped-style year in review for your GitHub account. (Not affiliated with GitHub or Spotify.)
+<h1 align="center">Coder Wrapped</h1>
 
-A Spotify Wrapped-style year in review for any GitHub account. Enter a username (or sign in with GitHub) and watch your year in code as a tappable story, then download a shareable card.
+<p align="center">
+  <b>Your GitHub year, as a story.</b><br/>
+  A Spotify Wrapped-style year in review for any GitHub account: tap through your year in code, then share it to your Instagram story.
+</p>
+
+<p align="center">
+  <a href="https://coderwrapped.vercel.app"><b>▶ Try it: coderwrapped.vercel.app</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/img/slide-total.png" width="19%" alt="Total contributions slide" />
+  <img src="docs/img/slide-archive.png" width="19%" alt="Code archive slide" />
+  <img src="docs/img/slide-streak.png" width="19%" alt="Longest streak slide" />
+  <img src="docs/img/slide-race.png" width="19%" alt="Repo sprint slide" />
+  <img src="docs/img/slide-club.png" width="19%" alt="Club slide" />
+</p>
+
+## How to use it
+
+1. Open [coderwrapped.vercel.app](https://coderwrapped.vercel.app) and type any GitHub username. No sign-in needed for public data.
+2. Most of your work is in private repos? Connect **read-only** right after the username step. You pick the repos; nothing is written, no code is read, nothing is stored.
+3. Tap through the story (tap right: next, tap left: back, hold: pause).
+4. At the end, swipe to pick a card and hit **Add to your story**.
+
+### Share cards
+
+Pick one of seven 1080x1920 cards, made for Instagram stories (the header stays clear of Instagram's avatar and name overlay):
+
+<p align="center">
+  <img src="docs/img/card-poster.png" width="13.5%" alt="Poster card" />
+  <img src="docs/img/card-numbers.png" width="13.5%" alt="Numbers card" />
+  <img src="docs/img/card-languages.png" width="13.5%" alt="Languages card" />
+  <img src="docs/img/card-club.png" width="13.5%" alt="Club card" />
+  <img src="docs/img/card-hour.png" width="13.5%" alt="Hour card" />
+  <img src="docs/img/card-year.png" width="13.5%" alt="Year card" />
+  <img src="docs/img/card-codeage.png" width="13.5%" alt="Code age card" />
+</p>
+
+Private repo names are masked as "Private repo #1" on every shared card.
 
 ## What's inside
 
@@ -134,15 +174,13 @@ npm run dev            # http://localhost:3000
 ## Deploy (Vercel)
 
 1. Push this repo to GitHub and import it in Vercel. No framework preset or build command is needed.
-2. Create a GitHub OAuth App at https://github.com/settings/developers:
-   - Homepage URL: `https://<your-domain>`
-   - Authorization callback URL: `https://<your-domain>/api/auth/callback`
-3. Set these environment variables in Vercel: `GITHUB_TOKEN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (optional; derived from the client secret when unset), and optionally `BASE_URL`.
+2. Create a GitHub App as described in [Private repos](#private-repos-read-only-github-app-opt-in-right-after-the-username) (or a plain OAuth App with callback `https://<your-domain>/api/auth/callback` if you only want public data and sign-in).
+3. Set these environment variables in Vercel: `GITHUB_TOKEN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `BASE_URL`, and for the GitHub App `GITHUB_APP=1` and `GITHUB_APP_SLUG`. `SESSION_SECRET` is optional (derived from the client secret when unset).
+4. Optional: add Upstash Redis from Vercel → Storage (free plan) for the comparison pool and battles. Both `UPSTASH_REDIS_REST_*` and Vercel's `KV_REST_API_*` names work.
 
 `GITHUB_TOKEN` should be a token with **no scopes** (public data only). Do not use a token that can read your private repos: a visitor who searches for your username would get public mode, but the token owner's private contribution counts can still show up in GitHub's totals.
 
 ## Notes
 
-- Commit hours, commit words and the repo race use a sample of up to 300 commits from GitHub commit search.
 - Results are cached in memory for 1 hour per user.
 - Inspired by Spotify Wrapped. Not affiliated with GitHub or Spotify.
