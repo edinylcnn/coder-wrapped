@@ -184,3 +184,7 @@ npm run dev            # http://localhost:3000
 
 - Results are cached in memory for 1 hour per user.
 - Inspired by Spotify Wrapped. Not affiliated with GitHub or Spotify.
+
+## License
+
+[MIT](LICENSE)
